@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Fundo Estrelado Interativo</title>
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: black;
+        width: 100%;
+        height: 100%;
+        font-family: monospace;
+        color: white;
+    }
+
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+    }
+
+    .texto {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        max-width: 80%;
+        font-size: 14px;
+        line-height: 1.6;
+        word-break: break-all;
+        opacity: 0.9;
+    }
+
+    .formula {
+        margin-top: 15px;
+        font-size: 18px;
+        color: #9adfff;
+    }
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="texto">
+HMskqwPzBvpwN-v0XA5zqMtnS_xqMnylrMjPBh3hrL-RUzjHRehmglriVH1UE6CZqIYtYhSMjDM5XGRlDEMI7mM7QX5hh_r6cCPPWSj8cBW3J51Z3NpsMjno-mSld_Onr5YsqO7bsM84o0f3YQX0tGcbN7sr7h_CTv_qf-uh-mS9Nt-3gkdc72Xx1t_Ih3xttYLKFkIlJt-jZRnHToDphw
+<div class="formula">- 8! \ 2!</div>
+</div>
+
+<script>
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+let w, h;
+function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resize);
+resize();
+
+const stars = [];
+const STAR_COUNT = 200;
+let mouse = { x: w / 2, y: h / 2 };
+
+window.addEventListener("mousemove", e => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+});
+
+for (let i = 0; i < STAR_COUNT; i++) {
+    stars.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        size: Math.random() * 2 + 0.5,
+        speed: Math.random() * 0.3 + 0.1
+    });
+}
+
+function draw() {
+    ctx.clearRect(0, 0, w, h);
+
+    for (let star of stars) {
+        const dx = (mouse.x - w / 2) * star.speed * 0.01;
+        const dy = (mouse.y - h / 2) * star.speed * 0.01;
+
+        star.x += dx;
+        star.y += dy;
+
+        if (star.x < 0) star.x = w;
+        if (star.x > w) star.x = 0;
+        if (star.y < 0) star.y = h;
+        if (star.y > h) star.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+        ctx.fillStyle = "white";
+        ctx.fill();
+    }
+
+    requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+
+</body>
+</html>
